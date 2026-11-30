@@ -148,8 +148,8 @@ for name in $COMPONENTS; do
         ;;
     freedomnas-vm)
         pkgname=freedomnas-module-vm
-        short="FreedomNAS virtual machines: libvirt with QEMU/KVM on ZFS volumes"
-        deps="freedomnas-core>0.9.12_1 freedomnas-webui>0.9.12_1 qemu>=0 libvirt>=0 edk2-ovmf>=0 dnsmasq>=0"
+        short="FreedomNAS virtual machines: QEMU with KVM on ZFS volumes"
+        deps="freedomnas-core>0.9.12_1 freedomnas-webui>0.9.12_1 qemu-system-amd64>=0 edk2-ovmf>=0 python3>=0"
         ;;
     *)
         echo "build-freedomnas.sh: unknown component $name" >&2
