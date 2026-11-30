@@ -83,7 +83,7 @@ jobs:
       - name: Check out the community modules
         run: |
           modules=""
-          for repo in freedomnas-containers freedomnas-proxy; do
+          for repo in freedomnas-containers freedomnas-proxy freedomnas-vm; do
             url="$ORG_URL/$repo.git"
             ref=dev
             if [ "$GROUP" = main ]; then

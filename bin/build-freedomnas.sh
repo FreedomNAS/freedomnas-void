@@ -88,6 +88,11 @@ stage_proxy() {
     cp -R "$2/modules/proxy" "$1$ROOT/modules/proxy"
     cp -R "$2/profiles/proxy" "$1$ROOT/profiles/proxy"
 }
+stage_vm() {
+    install -d "$1$ROOT/modules" "$1$ROOT/profiles"
+    cp -R "$2/modules/vm" "$1$ROOT/modules/vm"
+    cp -R "$2/profiles/vm" "$1$ROOT/profiles/vm"
+}
 stage_installer() {
     install -d "$1$ROOT/installer/lib" "$1/usr/bin"
     install -m 755 "$2/setup.py" "$1$ROOT/installer/setup.py"
@@ -140,6 +145,11 @@ for name in $COMPONENTS; do
         pkgname=freedomnas-module-proxy
         short="FreedomNAS reverse proxy: Caddy with HTTPS for every web app"
         deps="freedomnas-core>0.9.12_1 freedomnas-webui>0.9.12_1 caddy>=0 libcap-progs>=0 lego>=0"
+        ;;
+    freedomnas-vm)
+        pkgname=freedomnas-module-vm
+        short="FreedomNAS virtual machines: libvirt with QEMU/KVM on ZFS volumes"
+        deps="freedomnas-core>0.9.12_1 freedomnas-webui>0.9.12_1 qemu>=0 libvirt>=0 edk2-ovmf>=0 dnsmasq>=0"
         ;;
     *)
         echo "build-freedomnas.sh: unknown component $name" >&2
