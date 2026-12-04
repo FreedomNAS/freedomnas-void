@@ -71,11 +71,13 @@ stage_docs() {
 }
 
 stage_webui() {
-    install -d "$1$ROOT/webui/bin"
-    ( cd "$2" && cp -R api frontend websocket "$1$ROOT/webui/" )
+    install -d "$1$ROOT/webui/bin" "$1/usr/bin"
+    ( cd "$2" && cp -R api cli frontend websocket "$1$ROOT/webui/" )
     echo "$label" > "$1$ROOT/webui/VERSION"
     ln -s ../../profiles/assets/firstboot.sh "$1$ROOT/webui/bin/firstboot.sh"
     ln -s ../../profiles/assets/supervisor.sh "$1$ROOT/webui/bin/supervisor.sh"
+    install -m 755 "$2/bin/fnas-cli" "$1$ROOT/webui/bin/fnas-cli"
+    ln -s "$ROOT/webui/bin/fnas-cli" "$1/usr/bin/fnas-cli"
 }
 
 stage_containers() {
