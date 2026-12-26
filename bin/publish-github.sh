@@ -22,7 +22,7 @@ export GH_REPO
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 
-: "${GH_TOKEN:?set GH_TOKEN to a token that can write this repository's releases}"
+: "${GH_TOKEN:?set GH_TOKEN to a token that can write the releases of this repository}"
 : "${VOID_SIGNING_KEY_FILE:?set VOID_SIGNING_KEY_FILE to the PEM private key}"
 for tool in curl gh xbps-rindex xbps-query; do
     command -v "$tool" >/dev/null || { echo "publish-github.sh: $tool not found" >&2; exit 1; }
